@@ -1,5 +1,38 @@
 # MATLAB Syntax Guide
 
+## Comments
+
+### `%` - Comment Symbol
+The **`%`** symbol is used to add comments in MATLAB code. Any text following the `%` symbol on the same line is treated as a comment and is ignored by the MATLAB interpreter.
+
+```matlab
+% This is a single-line comment
+x = 5;  % This comment explains what x represents
+```
+
+**Purpose:**
+- Add explanatory text to your code
+- Make code more readable and maintainable
+- Temporarily disable lines of code during debugging
+- Document function purposes and variable meanings
+
+#### Block Comments
+For multi-line comments, use multiple `%` symbols:
+
+```matlab
+% This is a multi-line comment
+% that spans several lines
+% and provides detailed explanation
+```
+
+#### Best Practices
+- Use comments to explain complex logic
+- Comment variable declarations with their purpose
+- Add comments before function definitions
+- Use comments to mark sections of your code
+
+---
+
 ## Clearing Commands
 
 ### `clc` - Clear Command Window
@@ -33,6 +66,35 @@ You can also clear specific variables by name:
 clearvars variable_name1 variable_name2;
 ```
 
+### `whos` - Show Workspace Variables
+The **`whos`** command is used to display all variables that currently exist in the workspace. It shows detailed information about each variable including its name, size, bytes, and class.
+
+```matlab
+whos;
+```
+
+**Purpose:**
+- Displays a list of all variables in the workspace
+- Shows variable names, dimensions, and data types
+- Helps you keep track of what data is stored
+- Shows memory usage for each variable
+
+**Output Example:**
+```
+  Name      Size            Bytes  Class      Attributes
+
+  a         1x1                 8  double     
+  b         2x3                48  double     
+  str       1x5                10  char       
+```
+
+#### Getting Variables of Specific Type
+You can view specific variables with additional details:
+
+```matlab
+whos variable_name;        % Show info for specific variable
+```
+
 ---
 
 ## Summary
@@ -41,6 +103,7 @@ clearvars variable_name1 variable_name2;
 |---------|---------|---------|
 | `clc` | Clear Command Window | Command window display only |
 | `clearvars` | Clear Workspace Variables | Variable storage and memory |
+| `whos` | Show Workspace Variables | Displays variable information (read-only) |
 
 Both commands are commonly used together at the start of scripts to ensure a clean working environment:
 
